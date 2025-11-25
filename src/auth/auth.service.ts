@@ -29,7 +29,7 @@ export class AuthService {
       password: hash,
     });
 
-    const payload = { sub: user._id, username: user.fname };
+    const payload = { sub: user._id, username: user.fname, role: user.role };
 
     const token = await this.jwtService.signAsync(payload);
 
@@ -52,15 +52,14 @@ export class AuthService {
 
     if (!isCorrectPassword) {
       // return { statuscode: 404, message: 'Email and password not valid' };
-       throw new NotFoundException('Email and password not valid');
+      throw new NotFoundException('Email and password not valid');
     }
 
-        const payload = { sub: user._id, username: user.fname };
+    const payload = { sub: user._id, username: user.fname, role: user.role };
 
     const token = await this.jwtService.signAsync(payload);
 
     return { accessToken: token, message: 'User Login successfullyyyy' };
-
 
     // console.log('The is correct password', isCorrectPassword);
     // return user;
