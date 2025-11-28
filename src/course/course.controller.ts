@@ -23,8 +23,7 @@ export class CourseController {
   @Post()
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(Role.Admin)
-    // @UseGuards(AuthGuard, RolesGuard)
-
+  // @UseGuards(AuthGuard, RolesGuard)
   create(@Body() createCourseDto: CreateCourseDto) {
     return this.courseService.create(createCourseDto);
   }
@@ -35,17 +34,28 @@ export class CourseController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.courseService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    try {
+      return await this.courseService.findOne(id);
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   }
 
   @Patch(':id')
+  @UseGuards(AuthGuard, RolesGuard)
   update(@Param('id') id: string, @Body() updateCourseDto: UpdateCourseDto) {
-    return this.courseService.update(+id, updateCourseDto);
+    return this.courseService.update(id, updateCourseDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.courseService.remove(+id);
+  async remove(@Param('id') id: string) {
+    try {
+      return await this.courseService.remove(id);
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   }
 }

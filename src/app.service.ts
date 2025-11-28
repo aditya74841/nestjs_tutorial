@@ -5,5 +5,7 @@ export class AppService {
   getHello(): string {
     return 'Hello World!';
   }
+  getHealthCheck(): string {
+    return 'Server is running perfectly fine';
+  }
 }
-

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
 import { Course } from './schemas/course.schema';
@@ -13,24 +13,45 @@ export class CourseService {
       name: createCourseDto.name,
       description: createCourseDto.description,
       level: createCourseDto.level,
-      price: createCourseDto.price, 
+      price: createCourseDto.price,
     });
     return 'This action adds a new course';
   }
 
-  findAll() {
-    return `This action returns all course`;
+  async findAll() {
+    return await this.courseModel.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} course`;
+  async findOne(id: string) {
+    try {
+      return await this.courseModel.findOne({ _id: id });
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   }
 
-  update(id: number, updateCourseDto: UpdateCourseDto) {
+  async update(id: string, updateCourseDto: UpdateCourseDto) {
+    try {
+      return await this.courseModel.findByIdAndUpdate(id, updateCourseDto, {
+        new: true,
+      });
+    } catch (error) {
+      throw new BadRequestException('Something bad happened', {
+        cause: new Error(),
+        description: 'Some error description',
+      });
+    }
+
     return `This action updates a #${id} course`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} course`;
+  async remove(id: string) {
+    try {
+      return await this.courseModel.deleteOne({ _id: id });
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   }
 }
